@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunbeams Portfolio Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tab-edit">
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text"><b>Sunbeams Portfolio</b><span>School Web Page Project</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost" onclick="loadSample()">Load sample data</button>
+      <button class="btn btn-ghost" onclick="resetForm()">Clear all</button>
+      <button class="btn btn-gold" onclick="downloadPage()">Download page (.html)</button>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <button id="tabEditBtn" class="active" onclick="switchTab('edit')">✏️ Edit data</button>
+    <button id="tabPreviewBtn" onclick="switchTab('preview')">👁️ Preview page</button>
+  </div>
+
+  <div class="workspace">
+    <!-- ================= EDITOR ================= -->
+    <div class="editor" id="editor">
+
+      <div class="card">
+        <h3><span class="n">1</span>School identity</h3>
+        <label>School name</label>
+        <input type="text" id="f_name" oninput="update()" placeholder="e.g. Sunbeams School, Model Town">
+        <div class="row2">
+          <div><label>School ID</label><input type="text" id="f_id" oninput="update()" placeholder="SB-014"></div>
+          <div><label>Region</label><input type="text" id="f_region" oninput="update()" placeholder="Punjab"></div>
+        </div>
+        <label>Short description</label>
+        <textarea id="f_desc" oninput="update()" placeholder="1–2 professional sentences about the school..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">2</span>Contact & location</h3>
+        <label>Address</label>
+        <textarea id="f_address" oninput="update()" placeholder="Street, area, city"></textarea>
+        <div class="row2">
+          <div><label>Phone</label><input type="tel" id="f_phone" oninput="update()" placeholder="042-XXXXXXX"></div>
+          <div><label>Email</label><input type="email" id="f_email" oninput="update()" placeholder="school@sunbeams.edu.pk"></div>
+        </div>
+        <label>Google Maps link</label>
+        <input type="url" id="f_map" oninput="update()" placeholder="https://maps.google.com/...">
+      </div>
+
+      <div class="card">
+        <h3><span class="n">3</span>Enrollment stats (all 6)</h3>
+        <div class="row2">
+          <div><label>Total students</label><input type="text" id="s_total" oninput="update()" placeholder="640"></div>
+          <div><label>Boys</label><input type="text" id="s_boys" oninput="update()" placeholder="330"></div>
+          <div><label>Girls</label><input type="text" id="s_girls" oninput="update()" placeholder="310"></div>
+          <div><label>Teaching staff</label><input type="text" id="s_teachers" oninput="update()" placeholder="42"></div>
+          <div><label>Classrooms</label><input type="text" id="s_rooms" oninput="update()" placeholder="24"></div>
+          <div><label>Pass rate (%)</label><input type="text" id="s_pass" oninput="update()" placeholder="94"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">4</span>Photos (up to 6, URL + caption)</h3>
+        <div id="photoFields"></div>
+        <p class="hint">Paste a shareable image link from the school's Google Drive folder for each photo. Leave a slot blank to skip it.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">5</span>News / announcements (2–3)</h3>
+        <div id="newsFields"></div>
+      </div>
+
+    </div>
+
+    <!-- ================= PREVIEW ================= -->
+    <div class="preview-pane" id="previewPane">
+      <div id="pageRoot"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
